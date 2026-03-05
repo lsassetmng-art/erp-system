@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true});</script>
+</head>
+<body>
+
+<h2>ERP Database Structure</h2>
+
+<div class="mermaid">
+erDiagram
+
+CUSTOMER ||--o{ ORDER : places
+ORDER ||--o{ ORDER_LINE : contains
+ORDER ||--o{ SHIPMENT : ships
+ORDER ||--o{ INVOICE : generates
+
+VENDOR ||--o{ PURCHASE_ORDER : receives
+PURCHASE_ORDER ||--o{ PURCHASE_ORDER_LINE : contains
+PURCHASE_ORDER ||--o{ GOODS_RECEIPT : results
+
+ITEM ||--o{ STOCK : tracked
+STOCK ||--o{ STOCK_MOVEMENT : changes
+
+JOURNAL ||--o{ JOURNAL_LINE : contains
+
+EMPLOYEE ||--o{ PAYROLL : receives
+
+PROJECT ||--o{ TASK : contains
+PROJECT ||--o{ MILESTONE : tracks
+
+ASSET ||--o{ MAINTENANCE_RECORD : serviced
+</div>
+
+</body>
+</html>
